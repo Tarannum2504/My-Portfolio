@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Download, Eye, BookOpen, Clock } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Download, Eye, BookOpen, Clock, ArrowUpRight } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { trainings } from "../data/portfolio";
 import { CertificateModal } from "../components/CertificateModal/CertificateModal";
@@ -52,6 +53,18 @@ export const Training = () => {
                     <BookOpen size={48} className="text-[#333] group-hover:text-[#D4AF37]/30 transition-colors" strokeWidth={1} />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  {t.status === "completed" && (
+                    <div className="absolute top-3 right-3 flex items-center gap-2">
+                      <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/30">
+                        Completed
+                      </span>
+                      {t.certifiedBadge && (
+                        <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30">
+                          Certified
+                        </span>
+                      )}
+                    </div>
+                  )}
                   {t.status === "pursuing" && (
                     <div className="absolute top-3 right-3">
                       <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-1 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37]/30">
@@ -71,21 +84,27 @@ export const Training = () => {
                 {/* Info */}
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-mono text-[12px] uppercase tracking-widest text-[#D4AF37] bg-[#D4AF37]/5 border border-[#D4AF37]/20 px-2.5 py-0.5 rounded-full">
-                        {t.org}
-                      </span>
-                      <span className="font-mono text-[13px] text-[#666]">{t.year}</span>
-                    </div>
+                    {(t.org || t.year) && (
+                      <div className="flex items-center justify-between mb-2">
+                        {t.org ? (
+                          <span className="font-mono text-[12px] uppercase tracking-widest text-[#D4AF37] bg-[#D4AF37]/5 border border-[#D4AF37]/20 px-2.5 py-0.5 rounded-full">
+                            {t.org}
+                          </span>
+                        ) : <span />}
+                        {t.year && <span className="font-mono text-[13px] text-[#666]">{t.year}</span>}
+                      </div>
+                    )}
                     <h3 className="font-display text-lg text-[#F5F5F5] font-semibold mb-2 group-hover:text-[#D4AF37] transition-colors">
                       {t.title}
                     </h3>
 
                     {/* Duration */}
-                    <div className="flex items-center gap-1.5 mb-3">
-                      <Clock size={13} className="text-[#D4AF37]/60" strokeWidth={1.5} />
-                      <span className="font-mono text-[12px] text-[#888]">{t.duration}</span>
-                    </div>
+                    {t.duration && (
+                      <div className="flex items-center gap-1.5 mb-3">
+                        <Clock size={13} className="text-[#D4AF37]/60" strokeWidth={1.5} />
+                        <span className="font-mono text-[12px] text-[#888]">{t.duration}</span>
+                      </div>
+                    )}
 
                     {t.description && (
                       <p className="font-body text-[14px] leading-relaxed text-[#888] mb-4">{t.description}</p>
@@ -110,7 +129,14 @@ export const Training = () => {
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 border-t border-[#222]/30 pt-4">
-                    {t.status === "pursuing" ? (
+                    {t.certificationLink ? (
+                      <Link
+                        to={t.certificationLink}
+                        className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full border border-[#D4AF37]/30 font-mono text-[12px] uppercase tracking-widest text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-all duration-300"
+                      >
+                        View Certification <ArrowUpRight size={13} strokeWidth={1.5} />
+                      </Link>
+                    ) : t.status === "pursuing" ? (
                       <span className="font-mono text-[12px] uppercase tracking-widest text-[#555] select-none py-2 px-1">
                         Certificate pending
                       </span>
@@ -137,7 +163,7 @@ export const Training = () => {
                         No certificate
                       </span>
                     )}
-                    {t.image && !t.pdf && t.status !== "pursuing" && t.status !== "upcoming" && (
+                    {!t.certificationLink && t.image && !t.pdf && t.status !== "pursuing" && t.status !== "upcoming" && (
                       <a
                         href={t.image}
                         download
@@ -145,6 +171,14 @@ export const Training = () => {
                       >
                         <Download size={13} strokeWidth={1.5} /> Download
                       </a>
+                    )}
+                    {t.detailsLink && (
+                      <Link
+                        to={t.detailsLink}
+                        className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full border border-[#262626] font-mono text-[12px] uppercase tracking-widest text-[#A1A1A1] hover:text-[#D4AF37] hover:border-[#D4AF37]/45 transition-all duration-300"
+                      >
+                        View details <ArrowUpRight size={13} strokeWidth={1.5} />
+                      </Link>
                     )}
                   </div>
                 </div>

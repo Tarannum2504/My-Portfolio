@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Download, ZoomIn, ZoomOut, RotateCcw, FileText } from "lucide-react";
 
@@ -28,10 +28,42 @@ export const CertificateModal = ({ achievement, onClose }) => {
   const [loadError, setLoadError] = useState(false);
   const [scale, setScale] = useState(1);
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [activeTab, setActiveTab] = useState(achievement?.initialImageIndex || 0);
+  const dialogRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
-  const fileSrc = achievement?.credentialFile || achievement?.image || achievement?.thumbnail || achievement?.file || achievement?.pdf;
+  const imagesList = Array.isArray(achievement?.images) && achievement.images.length > 0
+    ? achievement.images
+    : null;
+  const activeImage = imagesList ? (imagesList[activeTab] || imagesList[0]) : null;
+  const fileSrc = activeImage
+    ? activeImage.src
+    : (achievement?.credentialFile || achievement?.image || achievement?.thumbnail || achievement?.file || achievement?.pdf);
   const isPdfFile = isPdf(fileSrc);
   const isImgFile = isImage(fileSrc);
+
+  // Sync initial tab when achievement changes
+  useEffect(() => {
+    setActiveTab(achievement?.initialImageIndex || 0);
+  }, [achievement]);
+
+  // Reset image/zoom state when active file changes
+  useEffect(() => {
+    setLoadError(false);
+    setScale(1);
+    setImgLoaded(false);
+  }, [fileSrc]);
+
+  // Manage focus on open and restore on close
+  useEffect(() => {
+    previousFocusRef.current = document.activeElement;
+    dialogRef.current?.focus();
+    return () => {
+      if (previousFocusRef.current && typeof previousFocusRef.current.focus === "function") {
+        previousFocusRef.current.focus();
+      }
+    };
+  }, []);
 
   // Close on Escape
   useEffect(() => {
@@ -81,12 +113,17 @@ export const CertificateModal = ({ achievement, onClose }) => {
 
         {/* Modal */}
         <motion.div
-          className="relative bg-[#0B0B0B] border border-[#262626] rounded-2xl overflow-hidden shadow-2xl flex flex-col w-full max-w-4xl max-h-[90vh]"
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label={achievement.title || "Certificate preview"}
+          tabIndex={-1}
+          className="relative bg-[#0B0B0B] border border-[#262626] rounded-2xl overflow-hidden shadow-2xl flex flex-col w-full max-w-4xl max-h-[90vh] outline-none"
           variants={modalVariants}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[#262626] shrink-0 z-10 bg-[#0B0B0B]">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-[#262626] shrink-0 z-10 bg-[#0B0B0B]">
             <div className="min-w-0 flex-1 pr-4">
               <h3 className="font-display text-lg text-[#F5F5F5] font-semibold truncate">
                 {achievement.title}
@@ -94,6 +131,26 @@ export const CertificateModal = ({ achievement, onClose }) => {
               <p className="font-mono text-[13px] text-[#A1A1A1] mt-0.5">
                 {achievement.org || achievement.organization} &middot; {achievement.year}
               </p>
+              {imagesList && (
+                <div className="flex flex-wrap gap-2 mt-2.5" role="tablist" aria-label="Credential views">
+                  {imagesList.map((img, idx) => (
+                    <button
+                      key={img.label || idx}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === idx}
+                      onClick={() => setActiveTab(idx)}
+                      className={`px-3 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
+                        activeTab === idx
+                          ? "border-[#D4AF37] text-[#D4AF37] bg-[#D4AF37]/10"
+                          : "border-[#262626] text-[#888] hover:border-[#444] hover:text-[#F5F5F5]"
+                      }`}
+                    >
+                      {img.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="flex items-center gap-2 shrink-0">
               {/* Zoom controls - only for images */}
@@ -137,7 +194,9 @@ export const CertificateModal = ({ achievement, onClose }) => {
                 </a>
               )}
               <button
+                type="button"
                 onClick={onClose}
+                aria-label="Close modal"
                 className="w-9 h-9 rounded-full border border-[#262626] flex items-center justify-center text-[#666] hover:text-[#F5F5F5] hover:border-[#444] transition-colors cursor-pointer"
               >
                 <X size={16} strokeWidth={1.5} />

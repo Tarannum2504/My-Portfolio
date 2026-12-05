@@ -31,7 +31,7 @@ function formatTrainingList() {
   return trainings
     .map(
       (t) =>
-        `• **${t.title}** — ${t.org} (${t.duration}${t.status === "pursuing" ? " — In Progress" : ""})`
+        `• **${t.title}**${t.org ? ` — ${t.org}` : ""} (${t.duration || t.year || ""}${t.status === "pursuing" ? " — In Progress" : ""})`
     )
     .join("\n");
 }
@@ -131,7 +131,7 @@ export function generateResponse(query) {
   }
 
   // Certifications
-  if (q.includes("certification") || q.includes("certificate") || q.includes("nptel") || q.includes("infosys") || q.includes("forage")) {
+  if (q.includes("certification") || q.includes("certificate") || q.includes("nptel") || q.includes("infosys") || q.includes("forage") || q.includes("rhcsa") || q.includes("red hat")) {
     return {
       reply: `Here are Tarannum's certifications:\n\n${formatCertList()}`,
       actions: [{ action: "NAVIGATE_CERTIFICATIONS", label: "View All" }],
@@ -189,7 +189,7 @@ export function generateResponse(query) {
 
   // Help / Default
   return {
-    reply: `I can answer questions about:\n\n• **Overview** — Who is Tarannum?\n• **Education** — Degree, college, coursework\n• **Skills** — Tech stack, tools, languages\n• **Experience** — Internships, work history\n• **Projects** — Built applications\n• **Certifications** — NPTEL, Infosys, Forage\n• **Training** — Workshops, bootcamps\n• **Achievements** — Awards, scholarships\n• **Resume** — Download CV\n• **Contact** — Email, LinkedIn, GitHub\n\nTry one of the suggested prompts above!`,
+    reply: `I can answer questions about:\n\n• **Overview** — Who is Tarannum?\n• **Education** — Degree, college, coursework\n• **Skills** — Tech stack, tools, languages\n• **Experience** — Internships, work history\n• **Projects** — Built applications\n• **Certifications** — Red Hat, NPTEL, Infosys, Forage\n• **Training** — Workshops, bootcamps\n• **Achievements** — Awards, scholarships\n• **Resume** — Download CV\n• **Contact** — Email, LinkedIn, GitHub\n\nTry one of the suggested prompts above!`,
     actions: [],
   };
 }

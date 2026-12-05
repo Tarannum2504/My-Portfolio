@@ -184,11 +184,11 @@ export const PORTFOLIO_DATA = {
 
   experience: [
     {
-      role: "SIN Data Studio Intern",
-      org: "SIN Education & Technology Pvt. Ltd.",
-      period: "Present",
-      desc: "Working on the SINERO retail and business management platform. Contributing to product development, ERP modules, analytics features and AI-powered business solutions.",
-      tech: ["Python", "SQL", "ERP", "Business Intelligence", "Generative AI"],
+      role: "AI & Product Development Intern",
+      org: "SIN Education & Technology Private Limited (School of AI)",
+      period: "45 Days - Completed July 2026",
+      desc: "Worked on Sinero - studied the existing Planning, Timesheet and Inventory modules, then analyzed requirements, planned, developed and integrated modules into the product. Marketing activities are planned after the development stage.",
+      tech: [],
     },
     {
       role: "Data Analytics Virtual Internship",
@@ -218,21 +218,45 @@ export const PORTFOLIO_DATA = {
   },
 
   certifications: [
-    { title: "Emotional Intelligence", org: "NPTEL / SWAYAM", year: "2025", note: "Top 5% performer" },
-    { title: "Ethics in Engineering", org: "NPTEL / SWAYAM", year: "2025" },
-    { title: "C Programming", org: "Infosys Springboard", year: "2025" },
-    { title: "MySQL", org: "Infosys Springboard", year: "2025" },
-    { title: "Data Visualization Job Simulation", org: "Tata / Forage", year: "2025" },
+    { title: "Red Hat Certified System Administrator (RHCSA)", org: "Red Hat", year: "2026", note: "Exam EX200, Red Hat Enterprise Linux 10, certified 04 Dec 2026, valid until 04 Dec 2029" },
+    { title: "Innovation, Business Models and Entrepreneurship", org: "NPTEL / SWAYAM · IIT Roorkee", year: "2026", note: "Elite, 72%, Top 5% performer" },
+    { title: "Emotional Intelligence", org: "NPTEL / SWAYAM", year: "2026", note: "Top 5% performer" },
+    { title: "Ethics in Engineering Practice", org: "NPTEL / SWAYAM", year: "2025" },
+    { title: "C Programming", org: "Infosys Springboard", year: "2024" },
+    { title: "MySQL", org: "Infosys Springboard", year: "2026" },
+    { title: "GenAI Powered Data Analytics Job Simulation", org: "Tata / Forage", year: "2025" },
   ],
 
   trainings: [
     {
-      title: "Data Analytics Summer Training II",
+      title: "RHCSA - Red Hat Certified System Administrator",
+      aliases: ["rhcsa", "red hat certified system administrator", "linux training", "redhat"],
+      status: "Completed",
+      year: "2026",
+      provider: "Red Hat",
+      focus: "Training focused on Linux system administration, command-line operations, shell scripting and system configuration, culminating in passing the Red Hat EX200 certification exam on 04 Dec 2026.",
+      skillsLearned: ["Linux Administration", "RHEL 10", "Command Line", "Shell Scripting", "System Configuration"],
+      achievement: "Certified (EX200)",
+      certificatePath: null
+    },
+    {
+      title: "AI & Product Development Internship",
+      aliases: ["sinero", "sin internship", "ai & product development internship", "sin school of ai"],
+      status: "Completed",
+      year: "2026",
+      provider: "SIN Education & Technology Pvt. Ltd. (School of AI)",
+      focus: "45 Days (Completed July 2026). Worked on Sinero - studied the existing Planning, Timesheet and Inventory modules, then planned, developed and integrated modules into the product.",
+      skillsLearned: [],
+      achievement: null,
+      certificatePath: null
+    },
+    {
+      title: "Data Analytics Summer Training",
       aliases: ["data analytics summer training ii", "data analytics summer training", "data analytics training", "sin school of ai training", "analytics training"],
       status: "Completed",
       year: "2026",
       provider: "SIN School of AI",
-      focus: "Comprehensive data analytics foundations, exploratory analysis, and business intelligence.",
+      focus: "4-week comprehensive data analytics foundations, Python, SQL, and business intelligence.",
       skillsLearned: ["Python", "SQL", "EDA", "Data Cleaning", "Visualization", "Business Analytics"],
       achievement: null,
       certificatePath: null
@@ -247,25 +271,51 @@ export const PORTFOLIO_DATA = {
       skillsLearned: ["Advanced Excel", "Dashboards", "Pivot Tables", "Data Analysis", "Business Reporting"],
       achievement: "Top 3 Performer",
       certificatePath: null
-    },
-    {
-      title: "RHCSA (Red Hat Certified System Administrator)",
-      aliases: ["rhcsa", "red hat certified system administrator", "linux training", "redhat"],
-      status: "Upcoming",
-      plannedStart: "2025",
-      purpose: "Planned Linux system administration training to strengthen infrastructure and operating system knowledge.",
-      expectedLearning: ["Linux System Administration", "Command Line", "Infrastructure Management"],
-      achievement: null,
-      certificatePath: null
     }
   ],
 
   achievements: [
     {
+      title: "Engineers' Day - Group Quiz",
+      aliases: ["engineers day", "group quiz", "engineers day group quiz"],
+      category: "Competition",
+      year: "2026",
+      description: "Secured the Winner position in the Group Quiz organized by the Department of Technology (AIML/DS/CyS), JIET on Engineers' Day (15 Sep 2026).",
+      significance: "Winner in technical group quiz competition.",
+      certificatePath: null
+    },
+    {
+      title: "Aayu 2026 - AI Innovation Medical Hackathon",
+      aliases: ["aayu", "aayu 2026", "medical hackathon"],
+      category: "Hackathon",
+      year: "2026",
+      description: "Participated in Aayu 2026 (13 Oct 2026) organized by MRU, Dr. S.N. Medical College, Jodhpur with Google for Developers support, working on AI solutions for healthcare.",
+      significance: "Participation in AI healthcare hackathon.",
+      certificatePath: null
+    },
+    {
+      title: "HACK-ITO 5.0",
+      aliases: ["hack-ito", "hackito", "hack-ito 5.0"],
+      category: "Hackathon",
+      year: "2026",
+      description: "Participated as part of CodeLab in HACK-ITO 5.0 at JIET Universe (SIC Student Initiative Community) on 21 Sep 2026.",
+      significance: "Participation in college-level hackathon.",
+      certificatePath: null
+    },
+    {
+      title: "WeForShe Hacker-Ramp 2026",
+      aliases: ["weforshe", "hacker-ramp", "myntra hacker-ramp"],
+      category: "Hackathon",
+      year: "2026",
+      description: "Attempted the Online Assessment Round of WeForShe Hacker-Ramp 2026 (Build What's Next: Myntra for Bharat) on 15 Sep 2026.",
+      significance: "Participation (online assessment round).",
+      certificatePath: null
+    },
+    {
       title: "Top 5% – NPTEL Emotional Intelligence",
       aliases: ["nptel", "emotional intelligence", "nptel emotional intelligence", "top 5% performer"],
       category: "Academic",
-      year: "2025",
+      year: "2026",
       description: "Scored in the top 5% nationally in the NPTEL certification course on Emotional Intelligence.",
       significance: "Demonstrates exceptional soft skills, self-awareness, and professional empathy, which are vital for team leadership and collaboration.",
       certificatePath: "/certificates/nptel-emotional-intelligence.pdf"
@@ -423,7 +473,7 @@ ${experience.map(e => `- ${e.role} @ ${e.org} (${e.period}). ${e.desc} [Tech: ${
 ${certifications.map(c => `- ${c.title} — ${c.org} (${c.year})${c.note ? ` — ${c.note}` : ""}`).join("\n")}
 
 ### Trainings
-${trainings.map(t => `- ${t.title} — ${t.provider} (${t.year || t.plannedStart})${t.status === "Upcoming" ? " — Upcoming (Planned)" : ""}`).join("\n")}
+${trainings.map(t => `- ${t.title} — ${t.provider} (${t.year})`).join("\n")}
 
 ### Achievements
 ${achievements.map(a => `- ${a.title} — ${a.org} (${a.year}) [${a.type}]${a.featured ? " ★ Featured" : ""}`).join("\n")}

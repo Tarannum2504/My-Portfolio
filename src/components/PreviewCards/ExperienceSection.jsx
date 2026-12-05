@@ -37,7 +37,7 @@ export const ExperienceSection = () => {
                         </p>
                       </div>
                       <span className="font-mono text-[12px] text-[#666]">
-                        {exp.period === "Present" ? "Current" : "Past"}
+                        {exp.period === "Present" ? "Current" : exp.period}
                       </span>
                     </div>
                     <h2 className="font-display text-2xl md:text-3xl text-[#F5F5F5] font-semibold mb-4 group-hover:text-[#D4AF37] transition-colors">
@@ -107,6 +107,11 @@ export const ExperienceSection = () => {
                         </li>
                       ))}
                     </ul>
+                    {exp.note && (
+                      <p className="font-mono text-[13px] text-[#888] mt-4">
+                        {exp.note}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
@@ -121,7 +126,7 @@ export const ExperienceSection = () => {
                     {exp.documents.map((doc, idx) => (
                       <button
                         key={idx}
-                        onClick={() => setSelectedDoc({ ...doc, title: doc.label, org: exp.org, year: "2025" })}
+                        onClick={() => setSelectedDoc({ ...doc, title: doc.label, org: exp.org, year: doc.year || "2026" })}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#262626] text-[#A1A1A1] hover:text-[#D4AF37] hover:border-[#D4AF37]/40 transition-all cursor-pointer bg-[#111]/30"
                       >
                         <Eye size={14} strokeWidth={1.5} />
